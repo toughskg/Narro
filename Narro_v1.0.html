@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Narro 앱 개인정보 처리방침">
+  <title>Narro 개인정보 처리방침</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f6f8f8;
+      --surface: #ffffff;
+      --text: #1d2525;
+      --muted: #596565;
+      --border: #d9e1e1;
+      --accent: #007f7b;
+      --accent-soft: #e6f5f4;
+      --notice: #fff7df;
+      --notice-border: #e0b94f;
+      --link: #006d69;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #101414;
+        --surface: #171d1d;
+        --text: #eef4f3;
+        --muted: #b4c0bf;
+        --border: #354140;
+        --accent: #6ed8d2;
+        --accent-soft: #173837;
+        --notice: #3a3018;
+        --notice-border: #a98b3c;
+        --link: #78ddd7;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR",
+        "Apple SD Gothic Neo", sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    main {
+      width: min(100% - 32px, 860px);
+      margin: 32px auto;
+      padding: clamp(24px, 5vw, 56px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 8px 28px rgb(0 0 0 / 8%);
+    }
+
+    h1,
+    h2 {
+      line-height: 1.35;
+      letter-spacing: -0.025em;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: clamp(2rem, 7vw, 3rem);
+    }
+
+    h2 {
+      margin: 48px 0 14px;
+      padding-top: 4px;
+      font-size: clamp(1.25rem, 4vw, 1.55rem);
+    }
+
+    p,
+    ul {
+      margin: 12px 0;
+    }
+
+    ul {
+      padding-left: 1.4em;
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
+    a {
+      color: var(--link);
+      text-underline-offset: 3px;
+    }
+
+    table {
+      width: 100%;
+      margin: 18px 0;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--accent-soft);
+    }
+
+    .meta {
+      margin: 0 0 32px;
+      color: var(--muted);
+    }
+
+    .summary {
+      margin: 28px 0;
+      padding: 20px;
+      background: var(--accent-soft);
+      border-radius: 14px;
+    }
+
+    .notice {
+      margin-top: 18px;
+      padding: 16px 18px;
+      background: var(--notice);
+      border: 1px solid var(--notice-border);
+      border-radius: 12px;
+    }
+
+    footer {
+      margin-top: 52px;
+      padding-top: 24px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        width: 100%;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      table,
+      thead,
+      tbody,
+      tr,
+      th,
+      td {
+        display: block;
+      }
+
+      thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+
+      tr {
+        margin-bottom: 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      td {
+        border: 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      td:last-child {
+        border-bottom: 0;
+      }
+
+      td::before {
+        display: block;
+        margin-bottom: 3px;
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 700;
+        content: attr(data-label);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Narro 개인정보 처리방침</h1>
+      <p class="meta">버전 1.0 · 시행일: 2026년 7월 30일</p>
+    </header>
+
+    <section class="summary" aria-label="개인정보 처리 요약">
+      <strong>핵심 안내</strong>
+      <p>
+        Narro는 회원가입을 요구하지 않으며, 광고나 사용자 행동 분석 기능을
+        포함하지 않습니다. 개발자가 운영하는 서버로 사용자의 문서 또는 앱 사용
+        정보를 전송하지 않습니다. 문서와 읽기 정보는 원칙적으로 사용자의
+        기기에서 처리됩니다.
+      </p>
+    </section>
+
+    <section>
+      <h2>1. 개인정보 처리방침의 목적</h2>
+      <p>
+        Narro 개발자(이하 “개발자”)는 Narro 앱(이하 “앱”)을 이용하는 사용자의
+        정보를 중요하게 생각합니다. 이 개인정보 처리방침은 앱이 어떤 정보에
+        접근하고, 해당 정보를 어떤 목적으로 처리하며, 사용자가 이를 어떻게
+        관리하거나 삭제할 수 있는지 설명합니다.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. 개발자가 수집하는 개인정보</h2>
+      <p>
+        개발자는 앱을 통하여 개인정보를 수집하거나 개발자 서버에 저장하지
+        않습니다. 앱에는 회원가입, 사용자 계정, 광고, 광고 식별자, 분석 도구 및
+        사용자 추적 기능이 없습니다.
+      </p>
+      <p>
+        사용자가 문서에 개인정보를 포함하더라도 해당 내용은 아래에 설명된
+        기기 내 기능과 사용자가 선택한 Android 시스템 서비스에서만 처리되며,
+        개발자가 그 내용을 열람하거나 수집하지 않습니다.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. 기기에서 처리하는 정보와 이용 목적</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">정보</th>
+            <th scope="col">이용 목적</th>
+            <th scope="col">저장 위치</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="정보">사용자가 직접 선택한 텍스트 또는 Markdown 문서의 내용, 파일명, 크기 및 형식 정보</td>
+            <td data-label="이용 목적">문서 가져오기, 화면 표시 및 음성 읽기</td>
+            <td data-label="저장 위치">앱 전용 저장공간</td>
+          </tr>
+          <tr>
+            <td data-label="정보">문장 위치, 읽기 진행률, 마지막 정상 읽기 위치 및 북마크</td>
+            <td data-label="이용 목적">읽기 상태 표시, 이어 읽기 및 북마크 제공</td>
+            <td data-label="저장 위치">앱 전용 데이터베이스</td>
+          </tr>
+          <tr>
+            <td data-label="정보">읽기 속도, 앱 언어, 앱 잠금 및 생체인증 사용 여부 등 설정</td>
+            <td data-label="이용 목적">사용자 설정 유지</td>
+            <td data-label="저장 위치">앱 전용 설정 저장공간</td>
+          </tr>
+          <tr>
+            <td data-label="정보">PIN 검증값, 실패 횟수 및 잠금 시간</td>
+            <td data-label="이용 목적">앱 잠금과 무단 접근 방지</td>
+            <td data-label="저장 위치">Android Keystore로 보호되는 백업 제외 영역</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>4. 문서 선택 및 저장공간 접근</h2>
+      <p>
+        앱은 Android 시스템 파일 선택기를 통하여 사용자가 직접 선택한 문서에만
+        접근합니다. 기기의 전체 저장공간을 조회하거나 포괄적인 저장공간 접근
+        권한을 요구하지 않습니다. 가져온 문서는 앱 전용 저장공간에 복사되어
+        읽기 기능에 사용됩니다.
+      </p>
+    </section>
+
+    <section>
+      <h2>5. 음성 합성(TTS) 처리</h2>
+      <p>
+        앱은 문서를 음성으로 읽기 위해 사용자의 기기에 선택된 Android
+        TTS(Text-to-Speech) 엔진에 읽을 문장의 일부를 전달합니다. TTS 엔진은
+        Google, Samsung 또는 사용자가 설치한 다른 제공자의 서비스일 수 있습니다.
+      </p>
+      <p>
+        TTS 엔진이 문장을 기기 안에서 처리하는지 또는 네트워크를 이용하는지는
+        해당 엔진의 종류, 음성 데이터 설치 상태 및 사용자 설정에 따라 달라질 수
+        있습니다. TTS 엔진에서 이루어지는 정보 처리는 해당 제공자의
+        개인정보 처리방침과 사용자 설정의 적용을 받으며, 개발자는 TTS 엔진이
+        처리하는 정보에 접근하지 않습니다.
+      </p>
+    </section>
+
+    <section>
+      <h2>6. PIN 및 생체인증</h2>
+      <p>
+        앱은 PIN 원문을 저장하지 않습니다. PIN 확인에 필요한 검증값과 잠금
+        기록은 Android Keystore에서 관리되는 암호화 키로 보호되며 Android 기기
+        백업에서 제외됩니다.
+      </p>
+      <p>
+        생체인증은 Android 시스템 인증 기능을 사용합니다. 앱과 개발자는 사용자의
+        지문, 얼굴 또는 그 밖의 생체정보 원본에 접근하거나 이를 저장하지 않으며,
+        Android 시스템으로부터 인증 성공 또는 실패 결과만 전달받습니다.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. 알림 및 백그라운드 재생</h2>
+      <p>
+        앱은 화면이 꺼지거나 앱이 백그라운드에 있을 때에도 음성 읽기를 계속하고
+        재생 상태와 제어 기능을 표시하기 위해 알림 권한과 포그라운드 미디어 재생
+        기능을 사용합니다. 알림 권한은 Android 설정에서 언제든지 변경할 수
+        있습니다.
+      </p>
+    </section>
+
+    <section>
+      <h2>8. Android 기기 백업 및 기기 이전</h2>
+      <p>
+        사용자가 Android 또는 Google 계정의 기기 백업 기능을 활성화한 경우,
+        가져온 문서, 문서 목록, 읽기 진행률, 북마크 및 일반 설정이 사용자의
+        비공개 기기 백업에 포함되거나 새 기기로 이전될 수 있습니다. 백업과
+        복원의 실행 여부, 보관 위치 및 보유기간은 사용자의 기기·Google 계정
+        설정과 해당 서비스 제공자의 정책에 따라 결정됩니다.
+      </p>
+      <p>
+        개발자는 사용자의 비공개 기기 백업에 접근할 수 없습니다. PIN 검증
+        기록과 Android Keystore 보안 키는 클라우드 백업에서 제외됩니다.
+        사용자는 Android 및 Google 계정 설정에서 백업 기능을 관리할 수 있습니다.
+      </p>
+    </section>
+
+    <section>
+      <h2>9. 제3자 제공, 판매 및 외부 서비스</h2>
+      <p>
+        개발자는 사용자의 정보를 판매하거나 광고 목적으로 사용하지 않으며,
+        개발자가 수집한 개인정보를 제3자에게 제공하지 않습니다.
+      </p>
+      <p>
+        다만 사용자가 앱의 핵심 기능을 실행하거나 기기 설정을 활성화하면 다음
+        시스템 서비스가 정보를 처리할 수 있습니다.
+      </p>
+      <ul>
+        <li>사용자가 선택한 Android TTS 엔진: 문장의 음성 합성</li>
+        <li>Android 또는 Google 기기 백업 서비스: 앱 데이터의 비공개 백업과 복원</li>
+        <li>Android 생체인증 서비스: 기기 내 사용자 인증</li>
+      </ul>
+      <p>
+        이러한 서비스는 사용자의 선택과 기기 설정에 따라 제공되며 각 서비스
+        제공자의 약관 및 개인정보 처리방침이 적용됩니다.
+      </p>
+    </section>
+
+    <section>
+      <h2>10. 정보의 보유 및 삭제</h2>
+      <ul>
+        <li>
+          문서와 관련 정보는 사용자가 앱에서 해당 문서를 삭제하거나 앱의
+          저장공간을 초기화하거나 앱을 제거할 때까지 기기에 보관됩니다.
+        </li>
+        <li>
+          앱에서 문서를 삭제하면 문서 원본 사본, 읽기 진행률 및 해당 북마크가
+          앱 저장공간에서 영구적으로 삭제됩니다.
+        </li>
+        <li>
+          앱 잠금 설정을 해제하면 등록된 PIN 검증 기록과 관련 보안 키가
+          삭제됩니다.
+        </li>
+        <li>
+          Android 기기 백업에 이미 저장된 데이터는 사용자의 Google 계정 및
+          기기 백업 설정과 Google의 보유 정책에 따라 관리됩니다.
+        </li>
+      </ul>
+      <p>
+        앱은 사용자 계정을 생성하지 않으므로 별도의 계정 삭제 절차는 없습니다.
+      </p>
+    </section>
+
+    <section>
+      <h2>11. 사용자의 권리와 행사 방법</h2>
+      <p>사용자는 앱과 Android 설정에서 다음과 같이 자신의 정보를 관리할 수 있습니다.</p>
+      <ul>
+        <li>개별 문서와 관련 읽기 정보 삭제</li>
+        <li>앱 잠금 해제에 따른 PIN 검증 기록 삭제</li>
+        <li>Android 설정에서 알림 권한 변경</li>
+        <li>앱 저장공간 초기화 또는 앱 제거를 통한 기기 내 앱 데이터 전체 삭제</li>
+        <li>Android 및 Google 계정 설정에서 기기 백업 관리</li>
+      </ul>
+      <p>
+        개인정보 처리와 관련된 문의는 아래 연락처를 통해 요청할 수 있습니다.
+      </p>
+    </section>
+
+    <section>
+      <h2>12. 안전성 확보 조치</h2>
+      <ul>
+        <li>문서와 설정을 Android 앱 전용 저장공간에 저장</li>
+        <li>PIN 원문 미저장 및 검증값의 암호화 보호</li>
+        <li>보안 키를 Android Keystore에서 생성·관리</li>
+        <li>PIN 및 보안 키를 Android 클라우드 백업에서 제외</li>
+        <li>전체 저장공간 대신 Android 시스템 파일 선택기 사용</li>
+        <li>광고, 사용자 추적 및 분석 SDK 미사용</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>13. 아동의 개인정보</h2>
+      <p>
+        앱은 아동의 개인정보를 수집하도록 설계되지 않았으며 회원가입, 광고,
+        사용자 프로파일링 또는 추적 기능을 제공하지 않습니다. 사용자가 선택한
+        문서의 내용은 연령과 관계없이 동일한 기기 내 처리 원칙의 적용을 받습니다.
+      </p>
+    </section>
+
+    <section>
+      <h2>14. 개인정보 처리방침의 변경</h2>
+      <p>
+        앱 기능, 관련 법령 또는 정보 처리 방식이 변경되면 이 방침을 수정할 수
+        있습니다. 중요한 변경사항은 앱 업데이트 설명 또는 앱 안의 적절한 방법으로
+        안내하며, 변경된 방침에는 새로운 버전과 시행일을 표시합니다.
+      </p>
+    </section>
+
+    <section>
+      <h2>15. 개발자 및 개인정보 문의</h2>
+      <p>
+        앱 이름: Narro<br>
+        패키지 이름: com.blueskk.narro.app<br>
+        개발자: Google Play 스토어의 Narro 앱 페이지에 표시된 개발자<br>
+        개인정보 문의: <strong>[Google Play Console에 등록한 개발자 이메일 입력]</strong>
+      </p>
+      <div class="notice" role="note">
+        <strong>게시 전 확인:</strong>
+        위 개인정보 문의란을 실제로 수신 가능한 개발자 이메일 주소로 교체해야
+        합니다. Google Play에 표시되는 개발자명과 이 문서의 개발자명도 일치해야
+        합니다.
+      </div>
+    </section>
+
+    <footer>
+      <p>본 개인정보 처리방침은 2026년 7월 30일부터 시행됩니다.</p>
+    </footer>
+  </main>
+</body>
+</html>

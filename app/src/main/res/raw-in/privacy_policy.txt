@@ -1,0 +1,62 @@
+Kebijakan Privasi Narro
+
+Tanggal berlaku: 24 Juli 2026
+
+Pengembang Narro (“Pengembang”) menghargai privasi Anda. Kebijakan ini menjelaskan cara aplikasi Narro (“Aplikasi”) menangani dan melindungi informasi.
+
+1. Prinsip dasar
+
+Aplikasi tidak memerlukan pendaftaran atau akun. Aplikasi tidak mengirim dokumen atau informasi penggunaan Anda ke server Pengembang. Aplikasi tidak memuat iklan atau analitik perilaku.
+
+2. Informasi yang diproses di perangkat
+
+Untuk menyediakan fiturnya, Aplikasi memproses informasi berikut di perangkat:
+
+• Teks, nama file, dan ukuran dokumen yang Anda pilih untuk diimpor
+• Posisi kalimat, progres membaca, dan bookmark
+• Kecepatan baca, Kunci Aplikasi, preferensi biometrik, dan setelan lainnya
+
+Informasi ini disimpan di penyimpanan privat Aplikasi dan tidak dikirim ke server Pengembang.
+
+3. PIN dan autentikasi biometrik
+
+Aplikasi tidak menyimpan PIN sebagai teks biasa. Data verifikasi dilindungi Android Keystore, disimpan di area privat, dan dikecualikan dari pencadangan.
+
+Autentikasi biometrik memakai layar sistem Android. Aplikasi dan Pengembang tidak dapat mengakses atau menyimpan sidik jari, data wajah, atau data biometrik asli lainnya dan hanya menerima hasil autentikasi.
+
+4. Pencadangan perangkat Android
+
+Jika pencadangan Android aktif, dokumen yang diimpor, daftar dokumen, progres, bookmark, dan setelan umum dapat disertakan dalam cadangan privat yang terhubung ke Akun Google Anda. Pencadangan dan pemulihan bergantung pada setelan, kapasitas, dan kebijakan Android.
+
+Pengembang tidak dapat mengakses cadangan privat tersebut. Data verifikasi PIN dan kunci keamanan dikecualikan.
+
+5. Izin
+
+Aplikasi hanya menggunakan izin dan fungsi sistem yang diperlukan:
+
+• Pemilihan file: hanya dokumen yang Anda pilih melalui pemilih file Android yang dibaca.
+• Notifikasi dan pemutaran media latar depan: memungkinkan pembacaan berlanjut saat layar mati atau Aplikasi berada di latar belakang serta menampilkan status.
+
+Aplikasi tidak meminta akses luas ke semua file di perangkat.
+
+6. Penyimpanan dan penghapusan
+
+Dokumen dan informasi terkait tetap tersimpan hingga Anda menghapus dokumen, menghapus data Aplikasi, atau menghapus instalan Aplikasi. Menghapus dokumen juga menghapus progres dan bookmark secara permanen.
+
+Penyimpanan cadangan Android mengikuti setelan Anda dan kebijakan Google. Aplikasi tidak membuat akun sehingga tidak ada proses penghapusan akun terpisah.
+
+7. Pembagian dan penjualan
+
+Pengembang tidak menjual informasi atau menggunakannya untuk iklan. Selain pencadangan Android yang dipilih pengguna, informasi Aplikasi tidak diberikan kepada pihak ketiga.
+
+8. Privasi anak
+
+Aplikasi tidak dirancang untuk mengumpulkan informasi pribadi anak dan tidak menyediakan pendaftaran, iklan, atau pelacakan.
+
+9. Perubahan
+
+Kebijakan ini dapat diperbarui jika fitur, hukum, atau operasi berubah. Perubahan penting akan diumumkan melalui catatan rilis atau di Aplikasi dan menampilkan tanggal berlaku yang baru.
+
+10. Kontak
+
+Untuk pertanyaan privasi, gunakan kontak pengembang yang tercantum di halaman Narro pada Google Play Store.

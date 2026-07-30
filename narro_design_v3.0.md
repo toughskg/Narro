@@ -179,14 +179,14 @@
 
 ### 1.4 프로젝트 폴더 구조
 
-MVP는 빌드와 의존성 관리를 단순하게 유지하기 위해 단일 `app` 모듈로 시작한다. 아래 구조는 기능 규모가 커졌을 때의 목표 경계다. 현재 MVP 구현은 화면과 화면 상태를 `feature/NarroApp.kt`, `feature/AppViewModel.kt`에 통합하고, TTS도 `playback/service/TtsPlaybackService.kt`에 통합해 작은 코드베이스에서 탐색 비용을 줄였다. 기능이 커질 때 아래 패키지 경계를 따라 분리한다. 기본 패키지는 `com.narro.app`이다.
+MVP는 빌드와 의존성 관리를 단순하게 유지하기 위해 단일 `app` 모듈로 시작한다. 아래 구조는 기능 규모가 커졌을 때의 목표 경계다. 현재 MVP 구현은 화면과 화면 상태를 `feature/NarroApp.kt`, `feature/AppViewModel.kt`에 통합하고, TTS도 `playback/service/TtsPlaybackService.kt`에 통합해 작은 코드베이스에서 탐색 비용을 줄였다. 기능이 커질 때 아래 패키지 경계를 따라 분리한다. 기본 패키지는 `com.blueskk.narro.app`이다.
 
 ```text
 Narro/
 ├─ app/
 │  ├─ src/
 │  │  ├─ main/
-│  │  │  ├─ java/com/narro/app/
+│  │  │  ├─ java/com/blueskk/narro/app/
 │  │  │  │  ├─ NarroApplication.kt
 │  │  │  │  ├─ MainActivity.kt
 │  │  │  │  ├─ navigation/              # 화면 경로, 내비게이션 그래프

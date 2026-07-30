@@ -53,7 +53,7 @@ macOS 또는 Linux:
 ## 프로젝트 구조
 
 ```text
-app/src/main/java/com/narro/app/
+app/src/main/java/com/blueskk/narro/app/
 ├─ data/         # Room, DataStore, 파일 변환과 구간 파서
 ├─ domain/       # 앱 모델과 저장소 계약
 ├─ feature/      # Compose 화면과 화면 상태

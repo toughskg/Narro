@@ -1,0 +1,62 @@
+Política de Privacidade do Narro
+
+Data de vigência: 24 de julho de 2026
+
+O desenvolvedor do Narro (“Desenvolvedor”) valoriza sua privacidade. Esta política explica como o aplicativo Narro (“App”) trata e protege informações.
+
+1. Princípios básicos
+
+O App não exige cadastro nem conta. Ele não envia seus documentos ou informações de uso a um servidor do Desenvolvedor. O App não contém publicidade nem análise comportamental.
+
+2. Informações processadas no dispositivo
+
+Para oferecer seus recursos, o App processa no dispositivo:
+
+• Texto, nome e tamanho dos documentos que você escolhe importar
+• Posição das frases, progresso de leitura e favoritos
+• Velocidade de leitura, bloqueio do app, preferência biométrica e outras configurações
+
+Essas informações ficam no armazenamento privado do App e não são enviadas ao servidor do Desenvolvedor.
+
+3. PIN e autenticação biométrica
+
+O App não armazena o PIN em texto simples. Os dados de verificação são protegidos pelo Android Keystore, ficam em uma área privada e não entram no backup.
+
+A autenticação biométrica usa a tela do sistema Android. O App e o Desenvolvedor não acessam nem armazenam impressões digitais, dados faciais ou outros dados biométricos originais; recebem apenas o resultado.
+
+4. Backup do dispositivo Android
+
+Se o backup do Android estiver ativo, documentos importados, lista de documentos, progresso, favoritos e configurações gerais podem entrar em um backup privado vinculado à sua Conta do Google. Backup e restauração dependem das configurações, capacidade disponível e políticas do Android.
+
+O Desenvolvedor não pode acessar esse backup privado. Dados de verificação do PIN e chaves de segurança são excluídos.
+
+5. Permissões
+
+O App usa somente as permissões e funções do sistema necessárias:
+
+• Seleção de arquivos: lê apenas documentos escolhidos no seletor de arquivos do Android.
+• Notificações e reprodução de mídia em primeiro plano: permitem continuar a leitura com a tela apagada ou em segundo plano e mostrar o status.
+
+O App não solicita acesso amplo a todos os arquivos do dispositivo.
+
+6. Retenção e exclusão
+
+Documentos e informações relacionadas permanecem até você excluir o documento, limpar os dados do App ou desinstalá-lo. A exclusão de um documento também remove permanentemente seu progresso e favoritos.
+
+A retenção dos backups do Android depende das configurações e políticas do Google. O App não cria contas, portanto não existe um processo separado para excluir uma conta.
+
+7. Compartilhamento e venda
+
+O Desenvolvedor não vende as informações nem as usa para publicidade. Exceto pelo backup do Android escolhido pelo usuário, não fornece informações do App a terceiros.
+
+8. Privacidade infantil
+
+O App não foi projetado para coletar informações pessoais de crianças e não oferece cadastro, publicidade ou rastreamento.
+
+9. Alterações
+
+Esta política pode ser atualizada quando recursos, leis ou operações mudarem. Alterações importantes serão informadas nas notas da versão ou no App, com uma nova data de vigência.
+
+10. Contato
+
+Para dúvidas sobre privacidade, use o contato do desenvolvedor exibido na página do Narro na Google Play Store.

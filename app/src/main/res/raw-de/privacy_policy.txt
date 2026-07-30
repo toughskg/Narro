@@ -1,0 +1,62 @@
+Narro-Datenschutzerklärung
+
+Gültig ab: 24. Juli 2026
+
+Der Narro-Entwickler („Entwickler“) nimmt deinen Datenschutz ernst. Diese Erklärung beschreibt, wie die Narro-App („App“) Informationen verarbeitet und schützt.
+
+1. Grundsätze
+
+Die App erfordert weder Registrierung noch Konto. Sie sendet keine Dokumente oder Nutzungsinformationen an einen Server des Entwicklers. Die App enthält keine Werbung oder Verhaltensanalyse.
+
+2. Auf dem Gerät verarbeitete Informationen
+
+Für ihre Funktionen verarbeitet die App auf dem Gerät:
+
+• Text, Dateiname und Größe der von dir importierten Dokumente
+• Satzposition, Lesefortschritt und Lesezeichen
+• Lesegeschwindigkeit, App-Sperre, Biometrie-Einstellung und weitere Einstellungen
+
+Diese Informationen liegen im privaten App-Speicher und werden nicht an den Entwickler gesendet.
+
+3. PIN und biometrische Authentifizierung
+
+Die App speichert die PIN nicht im Klartext. Prüfdaten werden durch Android Keystore geschützt, in einem privaten Bereich gespeichert und von der Sicherung ausgeschlossen.
+
+Die biometrische Authentifizierung verwendet den Android-Systemdialog. App und Entwickler können Fingerabdruck-, Gesichts- oder andere biometrische Originaldaten weder abrufen noch speichern und erhalten nur das Ergebnis.
+
+4. Android-Gerätesicherung
+
+Ist die Android-Sicherung aktiviert, können importierte Dokumente, Dokumentliste, Fortschritt, Lesezeichen und allgemeine Einstellungen in eine private, mit deinem Google-Konto verknüpfte Sicherung aufgenommen werden. Sicherung und Wiederherstellung hängen von Einstellungen, Kapazität und Android-Richtlinien ab.
+
+Der Entwickler kann auf diese private Sicherung nicht zugreifen. PIN-Prüfdaten und Sicherheitsschlüssel werden ausgeschlossen.
+
+5. Berechtigungen
+
+Die App nutzt nur notwendige Berechtigungen und Systemfunktionen:
+
+• Dateiauswahl: Es werden nur im Android-Dateiauswahldialog gewählte Dokumente gelesen.
+• Benachrichtigungen und Vordergrund-Medienwiedergabe: Sie ermöglichen die Wiedergabe bei ausgeschaltetem Bildschirm oder im Hintergrund und zeigen den Status.
+
+Die App fordert keinen allgemeinen Zugriff auf alle Gerätedateien an.
+
+6. Aufbewahrung und Löschung
+
+Dokumente und zugehörige Informationen bleiben gespeichert, bis du das Dokument löschst, den App-Speicher leerst oder die App deinstallierst. Beim Löschen werden Dokument, Fortschritt und Lesezeichen dauerhaft entfernt.
+
+Die Aufbewahrung von Android-Sicherungen richtet sich nach deinen Einstellungen und den Google-Richtlinien. Die App erstellt kein Konto; daher gibt es kein separates Kontolöschverfahren.
+
+7. Weitergabe und Verkauf
+
+Der Entwickler verkauft die Informationen nicht und nutzt sie nicht für Werbung. Abgesehen von der vom Nutzer gewählten Android-Sicherung werden App-Informationen nicht an Dritte weitergegeben.
+
+8. Datenschutz von Kindern
+
+Die App ist nicht für die Erfassung personenbezogener Daten von Kindern ausgelegt und bietet keine Registrierung, Werbung oder Nachverfolgung.
+
+9. Änderungen
+
+Diese Erklärung kann bei Änderungen an Funktionen, Gesetzen oder Betrieb aktualisiert werden. Wichtige Änderungen werden in Versionshinweisen oder in der App angekündigt und erhalten ein neues Gültigkeitsdatum.
+
+10. Kontakt
+
+Für Datenschutzfragen nutze den Entwicklerkontakt auf der Narro-Seite im Google Play Store.

@@ -1,0 +1,62 @@
+Política de privacidad de Narro
+
+Fecha de entrada en vigor: 24 de julio de 2026
+
+El desarrollador de Narro (“Desarrollador”) valora tu privacidad. Esta política explica cómo la aplicación Narro (“App”) trata y protege la información.
+
+1. Principios básicos
+
+La App no exige registro ni una cuenta. No envía tus documentos ni información de uso a un servidor del Desarrollador. No incluye publicidad ni análisis de comportamiento.
+
+2. Información procesada en el dispositivo
+
+Para ofrecer sus funciones, la App procesa en el dispositivo:
+
+• El texto, nombre y tamaño de los documentos que eliges importar
+• La posición de las oraciones, el progreso de lectura y los marcadores
+• La velocidad de lectura, el bloqueo, la preferencia biométrica y otros ajustes
+
+Esta información se guarda en el almacenamiento privado de la App y no se envía al servidor del Desarrollador.
+
+3. PIN y autenticación biométrica
+
+La App no guarda el PIN como texto simple. Los datos de verificación están protegidos por Android Keystore, se guardan en un área privada y se excluyen de la copia de seguridad.
+
+La autenticación biométrica usa la pantalla del sistema Android. La App y el Desarrollador no acceden ni guardan huellas, datos faciales u otros datos biométricos originales; solo reciben el resultado.
+
+4. Copia de seguridad del dispositivo Android
+
+Si la copia de seguridad de Android está activa, los documentos importados, la lista, el progreso, los marcadores y ajustes generales pueden incluirse en una copia privada vinculada a tu Cuenta de Google. La copia y restauración dependen de la configuración, capacidad disponible y políticas de Android.
+
+El Desarrollador no puede acceder a esa copia privada. Los datos de verificación del PIN y las claves de seguridad quedan excluidos.
+
+5. Permisos
+
+La App usa únicamente los permisos y funciones del sistema necesarios:
+
+• Selección de archivos: solo lee documentos elegidos mediante el selector de archivos de Android.
+• Notificaciones y reproducción multimedia en primer plano: permiten continuar la lectura con la pantalla apagada o en segundo plano y mostrar el estado.
+
+La App no solicita acceso general a todos los archivos del dispositivo.
+
+6. Conservación y eliminación
+
+Los documentos y datos relacionados permanecen hasta que eliminas el documento, borras los datos de la App o desinstalas la App. Al eliminar un documento, también se eliminan permanentemente su progreso y marcadores.
+
+La conservación de las copias de Android depende de la configuración y políticas de Google. La App no crea cuentas, por lo que no existe un proceso separado para eliminar una cuenta.
+
+7. Cesión y venta
+
+El Desarrollador no vende la información ni la usa con fines publicitarios. Salvo la copia de seguridad de Android elegida por el usuario, no proporciona información de la App a terceros.
+
+8. Privacidad infantil
+
+La App no está diseñada para recopilar información personal de menores y no ofrece registro, publicidad ni seguimiento.
+
+9. Cambios
+
+Esta política puede actualizarse cuando cambien las funciones, leyes u operaciones. Los cambios importantes se anunciarán en las notas de la versión o en la App, y se mostrará una nueva fecha de entrada en vigor.
+
+10. Contacto
+
+Para consultas de privacidad, usa el contacto del desarrollador que aparece en la página de Narro en Google Play Store.

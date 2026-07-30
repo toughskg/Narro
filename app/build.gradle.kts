@@ -5,17 +5,19 @@ plugins {
 }
 
 val koFiUrl = providers.gradleProperty("NARRO_KO_FI_URL").orNull.orEmpty()
+val narroVersionName = "0.1.0"
+val versionedDebugApkName = "Narro-v$narroVersionName-debug.apk"
 
 android {
-    namespace = "com.narro.app"
+    namespace = "com.blueskk.narro.app"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.narro.app"
+        applicationId = "com.blueskk.narro.app"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = narroVersionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField(
@@ -23,9 +25,21 @@ android {
             "KO_FI_URL",
             "\"${koFiUrl.replace("\\", "\\\\").replace("\"", "\\\"")}\"",
         )
+        buildConfigField("boolean", "SUPPORT_ENABLED", "false")
     }
 
-    androidResources.localeFilters += listOf("en", "ko")
+    androidResources.localeFilters += listOf(
+        "ko",
+        "en",
+        "b+es+419",
+        "pt-rBR",
+        "hi",
+        "in",
+        "de",
+        "fr",
+        "ja",
+        "ar",
+    )
 
     buildFeatures {
         compose = true
@@ -43,6 +57,18 @@ android {
 
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
+    }
+}
+
+val copyVersionedDebugApk = tasks.register<Copy>("copyVersionedDebugApk") {
+    from(layout.buildDirectory.file("outputs/apk/debug/app-debug.apk"))
+    into(layout.buildDirectory.dir("outputs/verification"))
+    rename("app-debug.apk", versionedDebugApkName)
+}
+
+tasks.configureEach {
+    if (name == "assembleDebug") {
+        finalizedBy(copyVersionedDebugApk)
     }
 }
 

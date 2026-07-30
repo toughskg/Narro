@@ -1,0 +1,62 @@
+Politique de confidentialité de Narro
+
+Date d’entrée en vigueur : 24 juillet 2026
+
+Le développeur de Narro (« Développeur ») accorde de l’importance à votre vie privée. Cette politique explique comment l’application Narro (« App ») traite et protège les informations.
+
+1. Principes de base
+
+L’App ne demande ni inscription ni compte. Elle n’envoie pas vos documents ou données d’utilisation à un serveur du Développeur. Elle ne contient ni publicité ni analyse comportementale.
+
+2. Informations traitées sur l’appareil
+
+Pour assurer ses fonctions, l’App traite sur l’appareil :
+
+• Le texte, le nom et la taille des documents que vous importez
+• La position des phrases, la progression et les signets
+• La vitesse de lecture, le verrouillage, la préférence biométrique et d’autres réglages
+
+Ces informations restent dans le stockage privé de l’App et ne sont pas envoyées au Développeur.
+
+3. Code PIN et authentification biométrique
+
+L’App ne conserve pas le code PIN en clair. Les données de vérification sont protégées par Android Keystore, stockées dans un espace privé et exclues de la sauvegarde.
+
+L’authentification biométrique utilise l’écran système Android. L’App et le Développeur n’accèdent pas aux empreintes, données faciales ou autres données biométriques d’origine et ne reçoivent que le résultat.
+
+4. Sauvegarde de l’appareil Android
+
+Si la sauvegarde Android est activée, les documents importés, la liste, la progression, les signets et les réglages généraux peuvent figurer dans une sauvegarde privée liée à votre compte Google. La sauvegarde et la restauration dépendent des réglages, de la capacité et des règles Android.
+
+Le Développeur ne peut pas accéder à cette sauvegarde privée. Les données de vérification du PIN et les clés de sécurité sont exclues.
+
+5. Autorisations
+
+L’App utilise uniquement les autorisations et fonctions système nécessaires :
+
+• Sélection de fichiers : seuls les documents choisis dans le sélecteur Android sont lus.
+• Notifications et lecture multimédia au premier plan : elles permettent de poursuivre la lecture écran éteint ou en arrière-plan et d’afficher son état.
+
+L’App ne demande pas un accès général à tous les fichiers de l’appareil.
+
+6. Conservation et suppression
+
+Les documents et informations liées restent stockés jusqu’à leur suppression, l’effacement des données de l’App ou sa désinstallation. La suppression d’un document efface définitivement sa progression et ses signets.
+
+La conservation des sauvegardes Android dépend de vos réglages et des règles de Google. L’App ne crée pas de compte et ne nécessite donc aucune procédure distincte de suppression de compte.
+
+7. Partage et vente
+
+Le Développeur ne vend pas les informations et ne les utilise pas à des fins publicitaires. Hormis la sauvegarde Android choisie par l’utilisateur, il ne transmet pas les informations de l’App à des tiers.
+
+8. Vie privée des enfants
+
+L’App n’est pas conçue pour recueillir les données personnelles des enfants et ne propose ni inscription, ni publicité, ni suivi.
+
+9. Modifications
+
+Cette politique peut être mise à jour lorsque les fonctions, la loi ou l’exploitation évoluent. Les changements importants seront annoncés dans les notes de version ou dans l’App, avec une nouvelle date d’entrée en vigueur.
+
+10. Contact
+
+Pour toute question de confidentialité, utilisez le contact du développeur indiqué sur la page Narro du Google Play Store.

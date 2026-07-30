@@ -1,0 +1,62 @@
+Narro Privacy Policy
+
+Effective date: July 24, 2026
+
+The Narro developer (“Developer”) values your privacy. This policy explains how the Narro app (“App”) handles and protects information.
+
+1. Basic principles
+
+The App does not require registration or an account. It does not send your documents or app usage information to a server operated by the Developer. The App contains no advertising or behavioral analytics.
+
+2. Information processed on your device
+
+To provide its features, the App processes the following information on your device:
+
+• Text content, file name, and file size of documents you choose to import
+• Sentence position, reading progress, and bookmarks
+• Reading speed, App Lock, biometric authentication preference, and other app settings
+
+This information is stored in the App’s private storage and is not sent to the Developer’s server.
+
+3. PIN and biometric authentication
+
+The App does not store your PIN in plain text. Verification data is stored in an app-private area protected by Android Keystore and excluded from Android device backup.
+
+Biometric authentication uses the Android system prompt. Neither the App nor the Developer can access or store your fingerprint, face data, or other original biometric data. The App receives only the authentication result.
+
+4. Android device backup
+
+If Android backup is enabled, imported documents, the document list, reading progress, bookmarks, and general settings may be included in a private device backup linked to your Google Account. Backup and restore depend on your device and Google Account settings, available capacity, and Android policies.
+
+The Developer cannot access your private device backup. PIN verification data and security keys are excluded from backup.
+
+5. Permissions
+
+The App uses only the permissions and Android system functions needed for:
+
+• File selection: the App reads only documents you select through the Android system file picker.
+• Notifications and foreground media playback: these allow reading to continue when the screen is off or the App is in the background and display playback status.
+
+The App does not request broad access to all files on your device.
+
+6. Retention and deletion
+
+Documents and related information remain on your device until you delete a document, clear the App’s storage, or uninstall the App. Deleting a document permanently removes the document, its reading progress, and its bookmarks from App storage.
+
+Retention and deletion of Android device backups are governed by your device and Google Account settings and Google policies. The App creates no account, so there is no separate App account deletion process.
+
+7. Sharing and sale
+
+The Developer does not sell information stored by the App or use it for advertising. Apart from Android device backup selected by the user, the Developer does not provide App information to third parties.
+
+8. Children’s privacy
+
+The App is not designed to collect personal information from children and provides no registration, advertising, or tracking features.
+
+9. Changes to this policy
+
+This policy may be updated when app features, applicable laws, or operations change. Important changes will be announced through release notes or an appropriate notice in the App, and the updated policy will show a new effective date.
+
+10. Contact
+
+For privacy questions, use the developer contact shown on Narro’s Google Play Store page.
