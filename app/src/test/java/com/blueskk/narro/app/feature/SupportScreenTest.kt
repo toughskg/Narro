@@ -28,7 +28,7 @@ class SupportScreenTest {
     @Test
     fun supportEntryIsDisabledForLaunch() {
         val buildScript = projectFile("build.gradle.kts").readText()
-        val appSource = projectFile("src/main/java/com/blueskk/narro/app/feature/NarroApp.kt").readText()
+        val appSource = projectFile("src/main/java/com/blueskk/narro/app/feature/SettingsScreen.kt").readText()
 
         assertTrue(buildScript.contains("""buildConfigField("boolean", "SUPPORT_ENABLED", "false")"""))
         assertTrue(appSource.contains("if (BuildConfig.SUPPORT_ENABLED)"))

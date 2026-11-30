@@ -2,7 +2,8 @@
 <resources>
     <string name="app_name">Narro</string>
     <string name="documents_title">المستندات</string>
-    <string name="add_document">إضافة ملف نصي</string>
+    <string name="add_document">إضافة ملف نصي أو MHT</string>
+    <string name="import_invalid_archive">تعذر استخراج محتوى MHT. قد يكون الملف تالفًا أو يتجاوز النص/HTML حجم 4 MiB.</string>
     <string name="no_documents">لا توجد مستندات بعد</string>
     <string name="no_documents_description">أضف ملفًا نصيًا بترميز UTF-8 أو EUC-KR أو UTF-16 لبدء الاستماع.</string>
     <string name="settings_title">الإعدادات</string>
@@ -93,4 +94,13 @@
     <string name="err_010">تعذّر بدء محرك تحويل النص إلى كلام.</string>
     <string name="err_011">لا توجد بيانات صوتية مثبتة لهذه اللغة.</string>
     <string name="err_017">تعذّر حذف المستند.</string>
+    <string name="speech_voice">صوت القراءة</string>
+    <string name="voice_default">الصوت الافتراضي للغة</string>
+    <string name="voice_unavailable">لا توجد أصوات متاحة. تحقق من إعدادات تحويل النص إلى كلام في النظام.</string>
+    <string name="voice_refresh">تحديث</string>
+    <string name="voice_settings">إعدادات صوت النظام</string>
+    <string name="voice_network">يستخدم الشبكة</string>
+    <string name="voice_fallback">الصوت المحفوظ غير متاح. سيتم استخدام الصوت الافتراضي للغته.</string>
+    <string name="playback_failed">تعذر تشغيل الصوت. تحقق من إعدادات الصوت وحاول مرة أخرى.</string>
+    <string name="playback_audio_unavailable">الصوت غير متاح حاليًا. حاول مرة أخرى بعد توقف الصوت الآخر.</string>
 </resources>

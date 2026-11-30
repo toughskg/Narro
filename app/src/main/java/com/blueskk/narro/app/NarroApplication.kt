@@ -19,6 +19,7 @@ class NarroApplication : Application() {
 }
 
 class AppGraph(application: Application) {
+    val applicationContext = application.applicationContext
     val database: NarroDatabase = Room.databaseBuilder(
         application,
         NarroDatabase::class.java,

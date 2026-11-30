@@ -97,4 +97,7 @@ interface NarroDao {
 
     @Query("DELETE FROM documents WHERE documentId = :documentId")
     suspend fun deleteDocumentRow(documentId: String)
+
+    @Query("UPDATE documents SET speechLocaleTag = :localeTag WHERE documentId = :documentId")
+    suspend fun updateSpeechLocale(documentId: String, localeTag: String)
 }

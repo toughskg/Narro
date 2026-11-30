@@ -16,6 +16,7 @@ import com.blueskk.narro.app.domain.model.ReadingPosition
 import com.blueskk.narro.app.playback.model.PlaybackStateStore
 import com.blueskk.narro.app.playback.model.PlaybackStatus
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,9 +25,15 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.blueskk.narro.app.playback.voice.VoiceCatalogState
+import com.blueskk.narro.app.playback.voice.VoiceOption
+import com.blueskk.narro.app.playback.voice.loadSystemVoices
+import java.util.UUID
 
 data class ReaderUiState(
     val document: Document? = null,
@@ -58,8 +65,30 @@ class AppViewModel(private val graph: AppGraph) : ViewModel() {
     private val mutableMessages = MutableSharedFlow<UiMessage>(extraBufferCapacity = 4)
     val messages = mutableMessages.asSharedFlow()
     private var importJob: Job? = null
+    private var importRequestId: String? = null
+    private var readerJob: Job? = null
+    private var voiceJob: Job? = null
+    private val mutableVoices = MutableStateFlow(VoiceCatalogState())
+    val voices = mutableVoices.asStateFlow()
 
     init {
+        viewModelScope.launch {
+            playback.map { it.error }.distinctUntilChanged().collect { error ->
+                if (error != null) mutableMessages.emit(UiMessage(when (error) {
+                    "tts_init" -> R.string.err_010
+                    "tts_language" -> R.string.err_011
+                    "document_missing", "document_read" -> R.string.err_002
+                    "position_save" -> R.string.err_004
+                    "audio_focus" -> R.string.playback_audio_unavailable
+                    else -> R.string.playback_failed
+                }))
+            }
+        }
+        viewModelScope.launch {
+            playback.map { it.warning }.distinctUntilChanged().collect {
+                if (it == "voice_fallback") mutableMessages.emit(UiMessage(R.string.voice_fallback))
+            }
+        }
         viewModelScope.launch {
             playback.collect { snapshot ->
                 val state = mutableReader.value
@@ -78,19 +107,25 @@ class AppViewModel(private val graph: AppGraph) : ViewModel() {
 
     fun import(uri: Uri, allowDuplicate: Boolean = false) {
         importJob?.cancel()
+        val requestId = UUID.randomUUID().toString()
+        importRequestId = requestId
         importJob = viewModelScope.launch {
             mutableImportProgress.value = ImportProgress(com.blueskk.narro.app.domain.model.ImportStage.CHECKING)
             try {
                 val document = graph.documents.importDocument(uri, allowDuplicate) {
-                    mutableImportProgress.value = it
+                    if (importRequestId == requestId) mutableImportProgress.value = it
                 }
                 mutableMessages.emit(UiMessage(R.string.msg_020, document.displayName))
+            } catch (cancelled: CancellationException) {
+                throw cancelled
             } catch (duplicate: ImportFailure.Duplicate) {
                 mutableDuplicate.value = DuplicateImport(uri, duplicate.existingName)
             } catch (failure: ImportFailure) {
                 mutableMessages.emit(UiMessage(failure.messageResource()))
+            } catch (_: Exception) {
+                mutableMessages.emit(UiMessage(R.string.err_002))
             } finally {
-                mutableImportProgress.value = null
+                if (importRequestId == requestId) mutableImportProgress.value = null
             }
         }
     }
@@ -98,6 +133,7 @@ class AppViewModel(private val graph: AppGraph) : ViewModel() {
     fun cancelImport() {
         importJob?.cancel()
         importJob = null
+        importRequestId = null
         mutableImportProgress.value = null
     }
 
@@ -112,37 +148,52 @@ class AppViewModel(private val graph: AppGraph) : ViewModel() {
     }
 
     fun openDocument(documentId: String, requested: ReadingPosition? = null) {
-        viewModelScope.launch {
-            mutableReader.value = ReaderUiState(loading = true)
-            val document = graph.documents.getDocument(documentId) ?: run {
-                mutableMessages.emit(UiMessage(R.string.err_002))
+        readerJob?.cancel()
+        readerJob = viewModelScope.launch {
+            try {
+                mutableReader.value = ReaderUiState(loading = true)
+                val document = graph.documents.getDocument(documentId) ?: run {
+                    mutableMessages.emit(UiMessage(R.string.err_002))
+                    mutableReader.value = ReaderUiState()
+                    return@launch
+                }
+                val storedPosition = ReadingPosition(
+                    document.lastConfirmedSentenceIndex,
+                    document.lastConfirmedCharacterOffset,
+                )
+                val position = requested ?: if (storedPosition.sentenceIndex >= document.totalSentenceCount) {
+                    ReadingPosition(0, 0)
+                } else {
+                    storedPosition
+                }
+                val center = graph.documents.findSegmentIndex(documentId, position.sentenceIndex)
+                val segments = graph.documents.loadSegmentWindow(documentId, center)
+                mutableReader.value = ReaderUiState(document, segments, center, position, loading = false)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
                 mutableReader.value = ReaderUiState()
-                return@launch
+                mutableMessages.emit(UiMessage(R.string.err_002))
             }
-            val storedPosition = ReadingPosition(
-                document.lastConfirmedSentenceIndex,
-                document.lastConfirmedCharacterOffset,
-            )
-            val position = requested ?: if (storedPosition.sentenceIndex >= document.totalSentenceCount) {
-                ReadingPosition(0, 0)
-            } else {
-                storedPosition
-            }
-            val center = graph.documents.findSegmentIndex(documentId, position.sentenceIndex)
-            val segments = graph.documents.loadSegmentWindow(documentId, center)
-            mutableReader.value = ReaderUiState(document, segments, center, position, loading = false)
         }
     }
 
     fun loadSegment(index: Int) {
         val document = mutableReader.value.document ?: return
-        viewModelScope.launch {
-            val center = index.coerceIn(0, (document.totalSegmentCount - 1).coerceAtLeast(0))
-            val segments = graph.documents.loadSegmentWindow(document.id, center)
-            mutableReader.value = mutableReader.value.copy(
-                segments = segments,
-                centerSegmentIndex = center,
-            )
+        readerJob?.cancel()
+        readerJob = viewModelScope.launch {
+            try {
+                val center = index.coerceIn(0, (document.totalSegmentCount - 1).coerceAtLeast(0))
+                val segments = graph.documents.loadSegmentWindow(document.id, center)
+                mutableReader.value = mutableReader.value.copy(
+                    segments = segments,
+                    centerSegmentIndex = center,
+                )
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                mutableMessages.emit(UiMessage(R.string.err_002))
+            }
         }
     }
 
@@ -162,10 +213,36 @@ class AppViewModel(private val graph: AppGraph) : ViewModel() {
 
     private suspend fun loadWindowForSentence(sentenceIndex: Int) {
         val document = mutableReader.value.document ?: return
-        val center = graph.documents.findSegmentIndex(document.id, sentenceIndex)
-        if (center == mutableReader.value.centerSegmentIndex) return
-        val segments = graph.documents.loadSegmentWindow(document.id, center)
-        mutableReader.value = mutableReader.value.copy(segments = segments, centerSegmentIndex = center)
+        try {
+            val center = graph.documents.findSegmentIndex(document.id, sentenceIndex)
+            if (center == mutableReader.value.centerSegmentIndex) return
+            val segments = graph.documents.loadSegmentWindow(document.id, center)
+            if (mutableReader.value.document?.id == document.id) {
+                mutableReader.value = mutableReader.value.copy(segments = segments, centerSegmentIndex = center)
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            mutableMessages.emit(UiMessage(R.string.err_002))
+        }
+    }
+
+    fun refreshVoices() {
+        voiceJob?.cancel()
+        voiceJob = viewModelScope.launch {
+            mutableVoices.value = mutableVoices.value.copy(loading = true, unavailable = false)
+            try {
+                mutableVoices.value = VoiceCatalogState(voices = loadSystemVoices(graph.applicationContext))
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                mutableVoices.value = VoiceCatalogState(unavailable = true)
+            }
+        }
+    }
+
+    fun setVoice(voice: VoiceOption?) {
+        viewModelScope.launch { graph.settings.setVoice(voice?.name, voice?.localeTag) }
     }
 
     fun addBookmark() {
@@ -242,4 +319,5 @@ private fun ImportFailure.messageResource(): Int = when (this) {
     is ImportFailure.Duplicate -> R.string.alt_007
     ImportFailure.CannotOpen -> R.string.err_002
     ImportFailure.CannotSave -> R.string.err_004
+    ImportFailure.InvalidArchive -> R.string.import_invalid_archive
 }

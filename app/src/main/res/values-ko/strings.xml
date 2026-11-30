@@ -2,9 +2,10 @@
 <resources>
     <string name="app_name">Narro</string>
     <string name="documents_title">문서</string>
-    <string name="add_document">텍스트 파일 추가</string>
+    <string name="add_document">텍스트 또는 MHT 파일 추가</string>
+    <string name="import_invalid_archive">MHT 본문을 추출할 수 없습니다. 파일이 손상되었거나 텍스트/HTML이 4 MiB를 초과할 수 있습니다.</string>
     <string name="no_documents">아직 문서가 없습니다</string>
-    <string name="no_documents_description">UTF-8, EUC-KR 또는 UTF-16 텍스트 파일을 추가해 읽기를 시작하세요.</string>
+    <string name="no_documents_description">UTF-8, EUC-KR, UTF-16 텍스트 파일 또는 MHT/MHTML 웹 보관 파일의 본문을 가져와 읽기를 시작하세요.</string>
     <string name="settings_title">설정</string>
     <string name="bookmarks_title">북마크</string>
     <string name="reader_title">읽기</string>
@@ -88,4 +89,13 @@
     <string name="err_010">음성 엔진을 초기화할 수 없습니다.</string>
     <string name="err_011">이 언어의 음성 데이터가 설치되어 있지 않습니다.</string>
     <string name="err_017">문서를 삭제할 수 없습니다.</string>
+    <string name="speech_voice">읽기 음성</string>
+    <string name="voice_default">언어 기본 음성</string>
+    <string name="voice_unavailable">사용 가능한 음성이 없습니다. 시스템 음성 설정을 확인해 주세요.</string>
+    <string name="voice_refresh">새로고침</string>
+    <string name="voice_settings">시스템 음성 설정</string>
+    <string name="voice_network">네트워크 사용</string>
+    <string name="voice_fallback">저장된 음성을 사용할 수 없어 해당 언어의 기본 음성으로 변경했습니다.</string>
+    <string name="playback_failed">음성 재생에 실패했습니다. 음성 설정을 확인하고 다시 시도해 주세요.</string>
+    <string name="playback_audio_unavailable">현재 오디오를 사용할 수 없습니다. 다른 오디오가 끝난 후 다시 시도해 주세요.</string>
 </resources>

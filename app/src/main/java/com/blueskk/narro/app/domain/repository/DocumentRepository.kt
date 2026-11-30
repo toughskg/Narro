@@ -20,6 +20,7 @@ interface DocumentRepository {
     suspend fun loadSegmentWindow(documentId: String, centerIndex: Int): List<DocumentSegment>
     suspend fun findSegmentIndex(documentId: String, sentenceIndex: Int): Int
     suspend fun saveConfirmedPosition(documentId: String, position: ReadingPosition)
+    suspend fun setSpeechLocale(documentId: String, localeTag: String)
     suspend fun addBookmark(documentId: String, position: ReadingPosition, previewText: String)
     suspend fun deleteBookmark(bookmarkId: Long)
     suspend fun deleteDocument(documentId: String)

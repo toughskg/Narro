@@ -22,7 +22,7 @@ class ThemeAndIconResourceTest {
     @Test
     fun lockScreenUsesThemeBackgroundAndNightSystemBars() {
         val appSource = projectFile(
-            "src/main/java/com/blueskk/narro/app/feature/NarroApp.kt",
+            "src/main/java/com/blueskk/narro/app/feature/PinScreens.kt",
         ).readText()
         val nightTheme = projectFile("src/main/res/values-night/themes.xml").readText()
 

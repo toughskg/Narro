@@ -2,7 +2,8 @@
 <resources>
     <string name="app_name">Narro</string>
     <string name="documents_title">Documentos</string>
-    <string name="add_document">Agregar archivo de texto</string>
+    <string name="add_document">Agregar archivo de texto o MHT</string>
+    <string name="import_invalid_archive">No se pudo extraer el contenido MHT. El archivo puede estar dañado o contener más de 4 MiB de texto/HTML.</string>
     <string name="no_documents">Aún no hay documentos</string>
     <string name="no_documents_description">Agrega un archivo de texto UTF-8, EUC-KR o UTF-16 para comenzar a escuchar.</string>
     <string name="settings_title">Configuración</string>
@@ -90,4 +91,13 @@
     <string name="err_010">No se pudo iniciar el motor de texto a voz.</string>
     <string name="err_011">No hay datos de voz instalados para este idioma.</string>
     <string name="err_017">No se pudo eliminar el documento.</string>
+    <string name="speech_voice">Voz de lectura</string>
+    <string name="voice_default">Voz predeterminada del idioma</string>
+    <string name="voice_unavailable">No hay voces disponibles. Revisa la configuración de texto a voz del sistema.</string>
+    <string name="voice_refresh">Actualizar</string>
+    <string name="voice_settings">Configuración de voz del sistema</string>
+    <string name="voice_network">Usa la red</string>
+    <string name="voice_fallback">La voz guardada no está disponible. Se usará la voz predeterminada de su idioma.</string>
+    <string name="playback_failed">Falló la reproducción de voz. Revisa la configuración de voz e inténtalo de nuevo.</string>
+    <string name="playback_audio_unavailable">El audio no está disponible. Inténtalo cuando termine el otro audio.</string>
 </resources>

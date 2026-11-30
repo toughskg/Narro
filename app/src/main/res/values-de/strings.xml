@@ -2,7 +2,8 @@
 <resources>
     <string name="app_name">Narro</string>
     <string name="documents_title">Dokumente</string>
-    <string name="add_document">Textdatei hinzufügen</string>
+    <string name="add_document">Text- oder MHT-Datei hinzufügen</string>
+    <string name="import_invalid_archive">Der MHT-Inhalt konnte nicht extrahiert werden. Die Datei ist möglicherweise beschädigt oder enthält mehr als 4 MiB Text/HTML.</string>
     <string name="no_documents">Noch keine Dokumente</string>
     <string name="no_documents_description">Füge eine UTF-8-, EUC-KR- oder UTF-16-Textdatei hinzu, um sie anzuhören.</string>
     <string name="settings_title">Einstellungen</string>
@@ -89,4 +90,13 @@
     <string name="err_010">Die Sprachausgabe konnte nicht initialisiert werden.</string>
     <string name="err_011">Für diese Sprache sind keine Sprachdaten installiert.</string>
     <string name="err_017">Das Dokument konnte nicht gelöscht werden.</string>
+    <string name="speech_voice">Vorlesestimme</string>
+    <string name="voice_default">Standardstimme der Sprache</string>
+    <string name="voice_unavailable">Keine Stimmen verfügbar. Bitte die Text-in-Sprache-Einstellungen des Systems prüfen.</string>
+    <string name="voice_refresh">Aktualisieren</string>
+    <string name="voice_settings">System-Spracheinstellungen</string>
+    <string name="voice_network">Nutzt das Netzwerk</string>
+    <string name="voice_fallback">Die gespeicherte Stimme ist nicht verfügbar. Die Standardstimme ihrer Sprache wird verwendet.</string>
+    <string name="playback_failed">Sprachausgabe fehlgeschlagen. Bitte die Spracheinstellungen prüfen und erneut versuchen.</string>
+    <string name="playback_audio_unavailable">Audio ist derzeit nicht verfügbar. Bitte nach dem Ende der anderen Wiedergabe erneut versuchen.</string>
 </resources>

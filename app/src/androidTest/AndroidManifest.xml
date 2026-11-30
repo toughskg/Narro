@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <provider
+            android:name="com.blueskk.narro.app.data.repository.DeniedDocumentProvider"
+            android:authorities="com.blueskk.narro.test.denied"
+            android:readPermission="android.permission.MANAGE_DOCUMENTS"
+            android:writePermission="android.permission.MANAGE_DOCUMENTS"
+            android:exported="true" />
+    </application>
+</manifest>

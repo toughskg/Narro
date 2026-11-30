@@ -2,7 +2,8 @@
 <resources>
     <string name="app_name">Narro</string>
     <string name="documents_title">Dokumen</string>
-    <string name="add_document">Tambahkan file teks</string>
+    <string name="add_document">Tambahkan file teks atau MHT</string>
+    <string name="import_invalid_archive">Isi MHT tidak dapat diekstrak. File mungkin rusak atau berisi teks/HTML lebih dari 4 MiB.</string>
     <string name="no_documents">Belum ada dokumen</string>
     <string name="no_documents_description">Tambahkan file teks UTF-8, EUC-KR, atau UTF-16 untuk mulai mendengarkan.</string>
     <string name="settings_title">Setelan</string>
@@ -88,4 +89,13 @@
     <string name="err_010">Mesin teks ke suara tidak dapat dimulai.</string>
     <string name="err_011">Data suara untuk bahasa ini belum terpasang.</string>
     <string name="err_017">Dokumen tidak dapat dihapus.</string>
+    <string name="speech_voice">Suara pembaca</string>
+    <string name="voice_default">Suara default bahasa</string>
+    <string name="voice_unavailable">Tidak ada suara yang tersedia. Periksa setelan text-to-speech sistem.</string>
+    <string name="voice_refresh">Muat ulang</string>
+    <string name="voice_settings">Setelan suara sistem</string>
+    <string name="voice_network">Menggunakan jaringan</string>
+    <string name="voice_fallback">Suara tersimpan tidak tersedia. Suara default untuk bahasanya akan digunakan.</string>
+    <string name="playback_failed">Pemutaran suara gagal. Periksa setelan suara dan coba lagi.</string>
+    <string name="playback_audio_unavailable">Audio sedang tidak tersedia. Coba lagi setelah audio lain berhenti.</string>
 </resources>

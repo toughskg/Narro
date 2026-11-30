@@ -2,9 +2,10 @@
 <resources>
     <string name="app_name">Narro</string>
     <string name="documents_title">Documents</string>
-    <string name="add_document">Add text file</string>
+    <string name="add_document">Add text or MHT file</string>
+    <string name="import_invalid_archive">Could not extract the MHT body. The file may be damaged or contain more than 4 MiB of text/HTML.</string>
     <string name="no_documents">No documents yet</string>
-    <string name="no_documents_description">Add a UTF-8, EUC-KR, or UTF-16 text file to start listening.</string>
+    <string name="no_documents_description">Add a UTF-8, EUC-KR, or UTF-16 text file, or extract the body of an MHT/MHTML web archive to start listening.</string>
     <string name="settings_title">Settings</string>
     <string name="bookmarks_title">Bookmarks</string>
     <string name="reader_title">Reader</string>
@@ -110,4 +111,13 @@
     <string name="err_011">No voice data is installed for this language.</string>
     <string name="err_017">The document could not be deleted.</string>
     <string name="err_061" translatable="false">The support page could not be opened. Try again later.</string>
+    <string name="speech_voice">Reading voice</string>
+    <string name="voice_default">Language default</string>
+    <string name="voice_unavailable">No voices are available. Check the system text-to-speech settings.</string>
+    <string name="voice_refresh">Refresh</string>
+    <string name="voice_settings">System voice settings</string>
+    <string name="voice_network">Uses network</string>
+    <string name="voice_fallback">The saved voice is unavailable. Using the default voice for its language.</string>
+    <string name="playback_failed">Speech playback failed. Check the voice settings and try again.</string>
+    <string name="playback_audio_unavailable">Audio is currently unavailable. Try again after other audio stops.</string>
 </resources>

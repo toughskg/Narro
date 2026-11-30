@@ -1,6 +1,7 @@
 package com.blueskk.narro.app.data.parser
 
 import com.blueskk.narro.app.data.local.db.DocumentSegmentEntity
+import com.blueskk.narro.app.domain.text.SentenceBoundaryTracker
 import java.io.BufferedReader
 import java.io.File
 import java.io.InputStreamReader
@@ -13,13 +14,12 @@ data class ParseResult(
 )
 
 class StreamingSegmentParser {
-    fun parse(file: File, documentId: String): ParseResult {
+    fun parse(file: File, documentId: String, checkCancelled: () -> Unit = {}): ParseResult {
         val segments = mutableListOf<DocumentSegmentEntity>()
         var byteOffset = 0L
         var characterOffset = 0L
         var sentenceIndex = 0
-        var sentenceCharacters = 0
-        var sentenceHasContent = false
+        val sentences = SentenceBoundaryTracker()
         var segmentCharacters = 0
         var segmentSentences = 0
         var segmentStartByte = 0L
@@ -46,15 +46,8 @@ class StreamingSegmentParser {
         }
 
         fun finishSentence() {
-            if (sentenceCharacters == 0) return
-            if (!sentenceHasContent) {
-                sentenceCharacters = 0
-                return
-            }
             sentenceIndex++
             segmentSentences++
-            sentenceCharacters = 0
-            sentenceHasContent = false
             if ((segmentCharacters >= TARGET_SEGMENT_CHARS || segmentSentences >= TARGET_SENTENCES) &&
                 segmentCharacters >= MIN_SEGMENT_CHARS || segmentCharacters >= MAX_SEGMENT_CHARS
             ) {
@@ -65,6 +58,7 @@ class StreamingSegmentParser {
         BufferedReader(InputStreamReader(file.inputStream(), StandardCharsets.UTF_8), BUFFER_SIZE).use { reader ->
             var pending: Int? = null
             while (true) {
+                if (characterOffset % BUFFER_SIZE == 0L) checkCancelled()
                 val first = pending ?: reader.read()
                 pending = null
                 if (first == -1) break
@@ -80,26 +74,25 @@ class StreamingSegmentParser {
                     first
                 }
 
-                byteOffset += String(Character.toChars(codePoint)).toByteArray(StandardCharsets.UTF_8).size
+                byteOffset += when {
+                    codePoint <= 0x7F -> 1
+                    codePoint <= 0x7FF -> 2
+                    codePoint <= 0xFFFF -> 3
+                    else -> 4
+                }
                 characterOffset++
-                sentenceCharacters++
                 segmentCharacters++
-                if (!Character.isWhitespace(codePoint)) sentenceHasContent = true
 
-                if (isSentenceBoundary(codePoint) || sentenceCharacters >= MAX_UTTERANCE_CHARS) {
+                if (sentences.accept(codePoint)) {
                     finishSentence()
                 }
             }
         }
 
-        finishSentence()
+        checkCancelled()
+        if (sentences.finish()) finishSentence()
         finishSegment()
         return ParseResult(segments, characterOffset, sentenceIndex)
-    }
-
-    private fun isSentenceBoundary(codePoint: Int): Boolean = when (codePoint) {
-        '.'.code, '!'.code, '?'.code, '\n'.code, 0x3002, 0xFF01, 0xFF1F -> true
-        else -> false
     }
 
     companion object {
@@ -108,7 +101,7 @@ class StreamingSegmentParser {
         const val TARGET_SEGMENT_CHARS = 8_192
         const val MAX_SEGMENT_CHARS = 12_288
         const val TARGET_SENTENCES = 40
-        const val MAX_UTTERANCE_CHARS = 3_000
+        const val MAX_UTTERANCE_CHARS = SentenceBoundaryTracker.MAX_SENTENCE_CHARACTERS
         private const val BUFFER_SIZE = 16 * 1_024
     }
 }

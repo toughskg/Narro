@@ -69,4 +69,5 @@ sealed class ImportFailure(message: String) : Exception(message) {
     data class Duplicate(val existingName: String) : ImportFailure("duplicate")
     data object CannotOpen : ImportFailure("cannot_open")
     data object CannotSave : ImportFailure("cannot_save")
+    data object InvalidArchive : ImportFailure("invalid_archive")
 }

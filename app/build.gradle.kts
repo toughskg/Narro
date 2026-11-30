@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.ksp)
@@ -5,8 +7,26 @@ plugins {
 }
 
 val koFiUrl = providers.gradleProperty("NARRO_KO_FI_URL").orNull.orEmpty()
-val narroVersionName = "0.1.0"
+val narroVersionName = "0.1.3"
 val versionedDebugApkName = "Narro-v$narroVersionName-debug.apk"
+val uploadKeyProperties = Properties().apply {
+    val source = rootProject.file("keystore.properties")
+    if (source.isFile) source.inputStream().use { load(it) }
+}
+fun uploadKeyValue(property: String, environment: String): String? =
+    providers.gradleProperty(environment).orNull
+        ?: providers.environmentVariable(environment).orNull
+        ?: uploadKeyProperties.getProperty(property)
+
+val uploadStoreFile = uploadKeyValue("storeFile", "NARRO_UPLOAD_STORE_FILE")
+val uploadStorePassword = uploadKeyValue("storePassword", "NARRO_UPLOAD_STORE_PASSWORD")
+val uploadKeyAlias = uploadKeyValue("keyAlias", "NARRO_UPLOAD_KEY_ALIAS")
+val uploadKeyPassword = uploadKeyValue("keyPassword", "NARRO_UPLOAD_KEY_PASSWORD")
+val uploadKeyValues = listOf(uploadStoreFile, uploadStorePassword, uploadKeyAlias, uploadKeyPassword)
+val releaseSigningConfigured = uploadKeyValues.all { !it.isNullOrBlank() }
+require(uploadKeyValues.none { !it.isNullOrBlank() } || releaseSigningConfigured) {
+    "Release signing is incomplete. Configure all four upload key values in keystore.properties or NARRO_UPLOAD_* variables."
+}
 
 android {
     namespace = "com.blueskk.narro.app"
@@ -16,7 +36,7 @@ android {
         applicationId = "com.blueskk.narro.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
+        versionCode = 4
         versionName = narroVersionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -46,7 +66,26 @@ android {
         buildConfig = true
     }
 
+    signingConfigs {
+        if (releaseSigningConfigured) {
+            create("release") {
+                storeFile = rootProject.file(requireNotNull(uploadStoreFile))
+                storePassword = uploadStorePassword
+                keyAlias = uploadKeyAlias
+                keyPassword = uploadKeyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        getByName("release") {
+            isDebuggable = false
+            if (releaseSigningConfigured) signingConfig = signingConfigs.getByName("release")
+        }
+    }
+
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -66,6 +105,15 @@ val copyVersionedDebugApk = tasks.register<Copy>("copyVersionedDebugApk") {
     rename("app-debug.apk", versionedDebugApkName)
 }
 
+tasks.register<Copy>("preparePlayBundle") {
+    description = "Builds and copies the release AAB; the filename states whether upload signing is configured."
+    group = "build"
+    dependsOn("bundleRelease")
+    from(layout.buildDirectory.file("outputs/bundle/release/app-release.aab"))
+    into(layout.buildDirectory.dir("outputs/verification"))
+    rename("app-release.aab", "Narro-v$narroVersionName-release${if (releaseSigningConfigured) "" else "-unsigned"}.aab")
+}
+
 tasks.configureEach {
     if (name == "assembleDebug") {
         finalizedBy(copyVersionedDebugApk)
@@ -78,6 +126,9 @@ ksp {
 }
 
 dependencies {
+    coreLibraryDesugaring(libs.desugar.jdk.nio)
+    implementation(libs.mime4j.core)
+    implementation(libs.jsoup)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.ktx)

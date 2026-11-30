@@ -17,7 +17,7 @@ data class DetectedEncoding(
 object TextEncodingDetector {
     private val eucKr: Charset = Charset.forName("EUC-KR")
 
-    fun detect(sample: ByteArray): DetectedEncoding {
+    fun detect(sample: ByteArray, isCompleteFile: Boolean = true): DetectedEncoding {
         if (sample.isEmpty()) throw ImportFailure.EmptyFile
 
         val detected = when {
@@ -31,7 +31,7 @@ object TextEncodingDetector {
                 ?: throw ImportFailure.UnsupportedEncoding
         }
 
-        validateText(detected.sampleText)
+        validateText(detected.sampleText, isCompleteFile)
         return detected
     }
 
@@ -74,8 +74,8 @@ object TextEncodingDetector {
             oppositeNulls.toDouble() / pairs <= 0.05
     }
 
-    private fun validateText(text: String) {
-        if (text.isBlank()) throw ImportFailure.EmptyFile
+    private fun validateText(text: String, isCompleteFile: Boolean) {
+        if (isCompleteFile && text.isBlank()) throw ImportFailure.EmptyFile
         if ('\u0000' in text) throw ImportFailure.BinaryFile
         var controls = 0
         var visible = 0

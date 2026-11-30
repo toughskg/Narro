@@ -2,7 +2,8 @@
 <resources>
     <string name="app_name">Narro</string>
     <string name="documents_title">Documents</string>
-    <string name="add_document">Ajouter un fichier texte</string>
+    <string name="add_document">Ajouter un fichier texte ou MHT</string>
+    <string name="import_invalid_archive">Impossible d’extraire le contenu MHT. Le fichier est peut-être endommagé ou contient plus de 4 MiB de texte/HTML.</string>
     <string name="no_documents">Aucun document pour le moment</string>
     <string name="no_documents_description">Ajoutez un fichier texte UTF-8, EUC-KR ou UTF-16 pour commencer l’écoute.</string>
     <string name="settings_title">Paramètres</string>
@@ -90,4 +91,13 @@
     <string name="err_010">Impossible d’initialiser le moteur de synthèse vocale.</string>
     <string name="err_011">Aucune donnée vocale n’est installée pour cette langue.</string>
     <string name="err_017">Impossible de supprimer le document.</string>
+    <string name="speech_voice">Voix de lecture</string>
+    <string name="voice_default">Voix par défaut de la langue</string>
+    <string name="voice_unavailable">Aucune voix disponible. Vérifiez les paramètres de synthèse vocale du système.</string>
+    <string name="voice_refresh">Actualiser</string>
+    <string name="voice_settings">Paramètres vocaux du système</string>
+    <string name="voice_network">Utilise le réseau</string>
+    <string name="voice_fallback">La voix enregistrée est indisponible. La voix par défaut de sa langue sera utilisée.</string>
+    <string name="playback_failed">La lecture vocale a échoué. Vérifiez les paramètres vocaux et réessayez.</string>
+    <string name="playback_audio_unavailable">Le son est indisponible. Réessayez quand l’autre lecture sera terminée.</string>
 </resources>

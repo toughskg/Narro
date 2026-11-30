@@ -10,6 +10,7 @@ import com.blueskk.narro.app.data.local.db.DocumentEntity
 import com.blueskk.narro.app.data.local.db.DocumentSegmentEntity
 import com.blueskk.narro.app.data.local.db.NarroDatabase
 import com.blueskk.narro.app.data.parser.DetectedEncoding
+import com.blueskk.narro.app.data.parser.MhtTextExtractor
 import com.blueskk.narro.app.data.parser.StreamingSegmentParser
 import com.blueskk.narro.app.data.parser.TextEncodingDetector
 import com.blueskk.narro.app.domain.model.Bookmark
@@ -37,7 +38,10 @@ import java.security.MessageDigest
 import java.util.Locale
 import java.util.UUID
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
@@ -78,24 +82,49 @@ class DocumentRepositoryImpl(
         allowDuplicate: Boolean,
         onProgress: (ImportProgress) -> Unit,
     ): Document = withContext(Dispatchers.IO) {
-        onProgress(ImportProgress(ImportStage.CHECKING))
-        val metadata = readMetadata(uri)
-        if (metadata.size != null && metadata.size > MAX_DOCUMENT_BYTES) {
-            throw ImportFailure.FileTooLarge
-        }
-        if (dao.totalDocumentBytes() >= MAX_LOCAL_BYTES) throw ImportFailure.StorageLimit
-
-        val sample = contentResolver.openInputStream(uri)?.use(::readSample)
-            ?: throw ImportFailure.CannotOpen
-        onProgress(ImportProgress(ImportStage.DETECTING_ENCODING))
-        val encoding = TextEncodingDetector.detect(sample)
-
         val documentId = UUID.randomUUID().toString()
         val tempFile = File(tempDir, "$documentId.tmp")
         val targetFile = File(documentsDir, "$documentId.txt")
+        var committed = false
         try {
+            currentCoroutineContext().ensureActive()
+            onProgress(ImportProgress(ImportStage.CHECKING))
+            val metadata = readSource { readMetadata(uri) }
+            if (metadata.size != null && metadata.size > MAX_DOCUMENT_BYTES) {
+                throw ImportFailure.FileTooLarge
+            }
+            if (dao.totalDocumentBytes() >= MAX_LOCAL_BYTES) throw ImportFailure.StorageLimit
+
+            onProgress(ImportProgress(ImportStage.DETECTING_ENCODING))
             onProgress(ImportProgress(ImportStage.CONVERTING, 0))
-            val conversion = convertToUtf8(uri, encoding, metadata.size, tempFile, onProgress)
+            val archive = MhtTextExtractor.isArchive(metadata.displayName, readSource { contentResolver.getType(uri) })
+            val conversion = if (archive) {
+                val importContext = currentCoroutineContext()
+                val source = readSource { contentResolver.openInputStream(uri) ?: throw ImportFailure.CannotOpen }
+                val extracted = try {
+                    source.use { MhtTextExtractor().extract(it, MAX_DOCUMENT_BYTES) { importContext.ensureActive() } }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (known: ImportFailure) {
+                    throw known
+                } catch (_: Exception) {
+                    throw ImportFailure.InvalidArchive
+                }
+                val bytes = extracted.toByteArray(StandardCharsets.UTF_8)
+                convertToUtf8(
+                    { bytes.inputStream() }, DetectedEncoding(StandardCharsets.UTF_8, 0, ""),
+                    bytes.size.toLong(), tempFile, onProgress,
+                )
+            } else {
+                val sample = readSource {
+                    contentResolver.openInputStream(uri)?.use { readSample(it) } ?: throw ImportFailure.CannotOpen
+                }
+                val encoding = TextEncodingDetector.detect(sample, isCompleteFile = sample.size < SAMPLE_BYTES)
+                convertToUtf8(
+                    { contentResolver.openInputStream(uri) ?: throw ImportFailure.CannotOpen },
+                    encoding, metadata.size, tempFile, onProgress,
+                )
+            }
             if (conversion.totalCharacters == 0L) throw ImportFailure.EmptyFile
             if (dao.totalDocumentBytes() + conversion.outputBytes > MAX_LOCAL_BYTES) {
                 throw ImportFailure.StorageLimit
@@ -106,48 +135,65 @@ class DocumentRepositoryImpl(
             }
 
             onProgress(ImportProgress(ImportStage.PARSING))
-            val parsed = parser.parse(tempFile, documentId)
+            val importContext = currentCoroutineContext()
+            val parsed = parser.parse(tempFile, documentId) { importContext.ensureActive() }
             if (parsed.totalCharacters == 0L || parsed.segments.isEmpty()) {
                 throw ImportFailure.EmptyFile
             }
 
             onProgress(ImportProgress(ImportStage.SAVING, 100))
-            if (!tempFile.renameTo(targetFile)) {
-                tempFile.copyTo(targetFile, overwrite = false)
-                tempFile.delete()
+            currentCoroutineContext().ensureActive()
+            // Finish the file/Room commit together, even if cancellation races the DB commit.
+            withContext(NonCancellable) {
+                if (!tempFile.renameTo(targetFile)) {
+                    tempFile.copyTo(targetFile, overwrite = false)
+                    tempFile.delete()
+                }
+                val entity = DocumentEntity(
+                    documentId = documentId,
+                    displayName = if (archive) metadata.displayName.substringBeforeLast('.') + ".txt" else metadata.displayName,
+                    filePath = targetFile.absolutePath,
+                    fileSize = targetFile.length(),
+                    contentHash = conversion.sha256,
+                    parserVersion = StreamingSegmentParser.PARSER_VERSION,
+                    speechLocaleTag = Locale.getDefault().toLanguageTag(),
+                    importedAt = System.currentTimeMillis(),
+                    totalCharacterCount = parsed.totalCharacters,
+                    totalSentenceCount = parsed.totalSentences,
+                    totalSegmentCount = parsed.segments.size,
+                )
+                try {
+                    database.withTransaction { dao.insertDocumentWithSegments(entity, parsed.segments) }
+                    committed = true
+                } catch (error: Exception) {
+                    targetFile.delete()
+                    throw error
+                }
+                entity.toDomain()
             }
-            val entity = DocumentEntity(
-                documentId = documentId,
-                displayName = metadata.displayName,
-                filePath = targetFile.absolutePath,
-                fileSize = targetFile.length(),
-                contentHash = conversion.sha256,
-                parserVersion = StreamingSegmentParser.PARSER_VERSION,
-                speechLocaleTag = Locale.getDefault().toLanguageTag(),
-                importedAt = System.currentTimeMillis(),
-                totalCharacterCount = parsed.totalCharacters,
-                totalSentenceCount = parsed.totalSentences,
-                totalSegmentCount = parsed.segments.size,
-            )
-            try {
-                database.withTransaction { dao.insertDocumentWithSegments(entity, parsed.segments) }
-            } catch (error: Exception) {
-                targetFile.delete()
-                throw error
-            }
-            entity.toDomain()
         } catch (cancelled: CancellationException) {
             tempFile.delete()
-            targetFile.delete()
+            if (!committed) targetFile.delete()
             throw cancelled
         } catch (known: ImportFailure) {
             tempFile.delete()
+            if (!committed) targetFile.delete()
             throw known
         } catch (error: Exception) {
             tempFile.delete()
-            targetFile.delete()
+            if (!committed) targetFile.delete()
             throw ImportFailure.CannotSave
         }
+    }
+
+    private inline fun <T> readSource(block: () -> T): T = try {
+        block()
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (known: ImportFailure) {
+        throw known
+    } catch (_: Exception) {
+        throw ImportFailure.CannotOpen
     }
 
     override suspend fun loadSegmentWindow(
@@ -174,6 +220,10 @@ class DocumentRepositoryImpl(
             characterOffset = position.characterOffset,
             confirmedAt = System.currentTimeMillis(),
         )
+    }
+
+    override suspend fun setSpeechLocale(documentId: String, localeTag: String) = withContext(Dispatchers.IO) {
+        dao.updateSpeechLocale(documentId, localeTag)
     }
 
     override suspend fun addBookmark(
@@ -217,19 +267,16 @@ class DocumentRepositoryImpl(
         return bytes.toString(StandardCharsets.UTF_8)
     }
 
-    private fun convertToUtf8(
-        uri: Uri,
+    private suspend fun convertToUtf8(
+        openSource: () -> InputStream,
         encoding: DetectedEncoding,
         expectedSize: Long?,
         target: File,
         onProgress: (ImportProgress) -> Unit,
     ): ConversionResult {
         val digest = MessageDigest.getInstance("SHA-256")
-        val source = contentResolver.openInputStream(uri) ?: throw ImportFailure.CannotOpen
+        val source = readSource { openSource() }
         val countingInput = CountingInputStream(BufferedInputStream(source, IO_BUFFER))
-        repeat(encoding.bomBytes) {
-            if (countingInput.read() == -1) throw ImportFailure.UnsupportedEncoding
-        }
         val decoder = encoding.charset.newDecoder()
             .onMalformedInput(CodingErrorAction.REPORT)
             .onUnmappableCharacter(CodingErrorAction.REPORT)
@@ -238,54 +285,64 @@ class DocumentRepositoryImpl(
         var totalCodePoints = 0L
         var lastProgress = -1
         try {
-            InputStreamReader(countingInput, decoder).use { reader ->
-                val countingOutput = CountingOutputStream(
-                    DigestOutputStream(BufferedOutputStream(target.outputStream(), IO_BUFFER), digest),
-                )
-                OutputStreamWriter(countingOutput, StandardCharsets.UTF_8).use { writer ->
-                    val buffer = CharArray(8 * 1024)
-                    while (true) {
-                        val read = reader.read(buffer)
-                        if (read == -1) break
-                        writer.write(buffer, 0, read)
-                        writer.flush()
-                        if (countingOutput.count > MAX_DOCUMENT_BYTES) throw ImportFailure.FileTooLarge
-
-                        var index = 0
-                        while (index < read) {
-                            val cp = Character.codePointAt(buffer, index, read)
-                            totalCodePoints++
-                            when {
-                                cp == 0 -> throw ImportFailure.BinaryFile
-                                cp == '\t'.code || cp == '\r'.code || cp == '\n'.code -> Unit
-                                Character.isISOControl(cp) -> controls++
-                                !Character.isWhitespace(cp) -> nonWhitespace++
+            countingInput.use {
+                repeat(encoding.bomBytes) {
+                    if (countingInput.read() == -1) throw ImportFailure.UnsupportedEncoding
+                }
+                InputStreamReader(countingInput, decoder).use { reader ->
+                    val countingOutput = CountingOutputStream(
+                        DigestOutputStream(BufferedOutputStream(target.outputStream(), IO_BUFFER), digest),
+                    )
+                    OutputStreamWriter(countingOutput, StandardCharsets.UTF_8).use { writer ->
+                        val buffer = CharArray(8 * 1024)
+                        while (true) {
+                            currentCoroutineContext().ensureActive()
+                            val read = reader.read(buffer)
+                            if (read == -1) break
+                            writer.write(buffer, 0, read)
+                            writer.flush()
+                            if (countingOutput.count > MAX_DOCUMENT_BYTES || countingInput.count > MAX_DOCUMENT_BYTES) {
+                                throw ImportFailure.FileTooLarge
                             }
-                            index += Character.charCount(cp)
+
+                            var index = 0
+                            while (index < read) {
+                                val cp = Character.codePointAt(buffer, index, read)
+                                totalCodePoints++
+                                when {
+                                    cp == 0 -> throw ImportFailure.BinaryFile
+                                    cp == '\t'.code || cp == '\r'.code || cp == '\n'.code -> Unit
+                                    Character.isISOControl(cp) -> controls++
+                                    !Character.isWhitespace(cp) -> nonWhitespace++
+                                }
+                                index += Character.charCount(cp)
+                            }
+                            if (controls.toDouble() / totalCodePoints.coerceAtLeast(1) > CONTROL_RATIO) {
+                                throw ImportFailure.BinaryFile
+                            }
+                            val percent = expectedSize?.takeIf { it > 0 }?.let {
+                                ((countingInput.count * 100L) / it).toInt().coerceIn(0, 99)
+                            }
+                            if (percent != lastProgress) {
+                                lastProgress = percent ?: lastProgress
+                                onProgress(
+                                    ImportProgress(
+                                        ImportStage.CONVERTING,
+                                        percent,
+                                        countingInput.count,
+                                    ),
+                                )
+                            }
                         }
-                        if (controls.toDouble() / totalCodePoints.coerceAtLeast(1) > CONTROL_RATIO) {
-                            throw ImportFailure.BinaryFile
-                        }
-                        val percent = expectedSize?.takeIf { it > 0 }?.let {
-                            ((countingInput.count * 100L) / it).toInt().coerceIn(0, 99)
-                        }
-                        if (percent != lastProgress) {
-                            lastProgress = percent ?: lastProgress
-                            onProgress(
-                                ImportProgress(
-                                    ImportStage.CONVERTING,
-                                    percent,
-                                    countingInput.count,
-                                ),
-                            )
-                        }
+                        writer.flush()
                     }
-                    writer.flush()
                 }
             }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (known: ImportFailure) {
             throw known
-        } catch (_: Exception) {
+        } catch (_: java.nio.charset.CharacterCodingException) {
             throw ImportFailure.UnsupportedEncoding
         }
         if (nonWhitespace == 0L) throw ImportFailure.EmptyFile
@@ -308,13 +365,14 @@ class DocumentRepositoryImpl(
                     if (sizeIndex >= 0 && !cursor.isNull(sizeIndex)) size = cursor.getLong(sizeIndex)
                 }
             }
-        return Metadata(displayName?.takeIf { it.isNotBlank() } ?: "document.txt", size)
+        return Metadata(displayName?.takeIf { it.isNotBlank() } ?: uri.lastPathSegment ?: "document.txt", size)
     }
 
-    private fun readSample(input: InputStream): ByteArray {
+    private suspend fun readSample(input: InputStream): ByteArray {
         val buffer = ByteArray(SAMPLE_BYTES)
         var total = 0
         while (total < buffer.size) {
+            currentCoroutineContext().ensureActive()
             val read = input.read(buffer, total, buffer.size - total)
             if (read == -1) break
             total += read

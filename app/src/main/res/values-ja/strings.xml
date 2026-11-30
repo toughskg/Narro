@@ -2,7 +2,8 @@
 <resources>
     <string name="app_name">Narro</string>
     <string name="documents_title">ドキュメント</string>
-    <string name="add_document">テキストファイルを追加</string>
+    <string name="add_document">テキスト・MHTファイルを追加</string>
+    <string name="import_invalid_archive">MHTの本文を抽出できません。ファイルが破損しているか、テキスト/HTMLが4 MiBを超えている可能性があります。</string>
     <string name="no_documents">ドキュメントはまだありません</string>
     <string name="no_documents_description">UTF-8、EUC-KR、UTF-16のテキストファイルを追加すると読み上げを開始できます。</string>
     <string name="settings_title">設定</string>
@@ -88,4 +89,13 @@
     <string name="err_010">テキスト読み上げエンジンを初期化できませんでした。</string>
     <string name="err_011">この言語の音声データがインストールされていません。</string>
     <string name="err_017">ドキュメントを削除できませんでした。</string>
+    <string name="speech_voice">読み上げ音声</string>
+    <string name="voice_default">言語の標準音声</string>
+    <string name="voice_unavailable">利用できる音声がありません。システムの音声読み上げ設定を確認してください。</string>
+    <string name="voice_refresh">更新</string>
+    <string name="voice_settings">システムの音声設定</string>
+    <string name="voice_network">ネットワークを使用</string>
+    <string name="voice_fallback">保存した音声を利用できないため、その言語の標準音声に変更しました。</string>
+    <string name="playback_failed">音声の再生に失敗しました。音声設定を確認して、もう一度お試しください。</string>
+    <string name="playback_audio_unavailable">現在オーディオを利用できません。他の音声が停止してから、もう一度お試しください。</string>
 </resources>

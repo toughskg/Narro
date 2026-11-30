@@ -1,7 +1,13 @@
 *.iml
 .gradle/
+.kotlin/
 .idea/
 local.properties
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
 build/
 captures/
 .externalNativeBuild/

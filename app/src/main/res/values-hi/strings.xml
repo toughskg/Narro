@@ -2,7 +2,8 @@
 <resources>
     <string name="app_name">Narro</string>
     <string name="documents_title">दस्तावेज़</string>
-    <string name="add_document">टेक्स्ट फ़ाइल जोड़ें</string>
+    <string name="add_document">टेक्स्ट या MHT फ़ाइल जोड़ें</string>
+    <string name="import_invalid_archive">MHT का मुख्य पाठ नहीं निकाला जा सका। फ़ाइल खराब हो सकती है या टेक्स्ट/HTML 4 MiB से अधिक हो सकता है।</string>
     <string name="no_documents">अभी कोई दस्तावेज़ नहीं है</string>
     <string name="no_documents_description">सुनना शुरू करने के लिए UTF-8, EUC-KR या UTF-16 टेक्स्ट फ़ाइल जोड़ें।</string>
     <string name="settings_title">सेटिंग</string>
@@ -89,4 +90,13 @@
     <string name="err_010">टेक्स्ट-टू-स्पीच इंजन शुरू नहीं किया जा सका।</string>
     <string name="err_011">इस भाषा के लिए वॉइस डेटा इंस्टॉल नहीं है।</string>
     <string name="err_017">दस्तावेज़ मिटाया नहीं जा सका।</string>
+    <string name="speech_voice">पढ़ने की आवाज़</string>
+    <string name="voice_default">भाषा की डिफ़ॉल्ट आवाज़</string>
+    <string name="voice_unavailable">कोई आवाज़ उपलब्ध नहीं है। सिस्टम की टेक्स्ट-टू-स्पीच सेटिंग देखें।</string>
+    <string name="voice_refresh">रीफ़्रेश करें</string>
+    <string name="voice_settings">सिस्टम की आवाज़ सेटिंग</string>
+    <string name="voice_network">नेटवर्क का उपयोग</string>
+    <string name="voice_fallback">सहेजी गई आवाज़ उपलब्ध नहीं है। उस भाषा की डिफ़ॉल्ट आवाज़ इस्तेमाल की जाएगी।</string>
+    <string name="playback_failed">आवाज़ चलाने में विफल। आवाज़ सेटिंग देखें और फिर कोशिश करें।</string>
+    <string name="playback_audio_unavailable">अभी ऑडियो उपलब्ध नहीं है। दूसरा ऑडियो बंद होने पर फिर कोशिश करें।</string>
 </resources>

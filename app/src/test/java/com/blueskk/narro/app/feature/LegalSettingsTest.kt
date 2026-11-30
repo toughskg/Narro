@@ -32,7 +32,7 @@ class LegalSettingsTest {
 
     @Test
     fun openSourceNoticeIncludesLicenseTexts() {
-        val notices = projectFile("src/main/res/raw/open_source_licenses.txt").readText()
+        val notices = projectFile("src/main/res/raw/open_source_licenses.txt").readText().replace("\r\n", "\n")
 
         assertTrue(notices.contains("Kotlin Standard Library 2.2.10"))
         assertTrue(notices.contains("AndroidX Compose UI 1.11.3"))

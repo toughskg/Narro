@@ -3,6 +3,7 @@ package com.blueskk.narro.app.playback.model
 import com.blueskk.narro.app.domain.model.ReadingPosition
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 
 enum class PlaybackStatus {
     IDLE,
@@ -22,6 +23,7 @@ data class PlaybackSnapshot(
     val status: PlaybackStatus = PlaybackStatus.IDLE,
     val position: ReadingPosition = ReadingPosition(0, 0),
     val error: String? = null,
+    val warning: String? = null,
 )
 
 object PlaybackStateStore {
@@ -29,7 +31,7 @@ object PlaybackStateStore {
     val state = mutableState.asStateFlow()
 
     fun update(transform: (PlaybackSnapshot) -> PlaybackSnapshot) {
-        mutableState.value = transform(mutableState.value)
+        mutableState.update(transform)
     }
 
     fun set(snapshot: PlaybackSnapshot) {

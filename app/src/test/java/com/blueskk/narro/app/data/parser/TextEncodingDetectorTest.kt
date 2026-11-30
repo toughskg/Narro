@@ -9,6 +9,13 @@ import org.junit.Test
 
 class TextEncodingDetectorTest {
     @Test
+    fun whitespacePrefixIsNotAnEmptyFileWhenTheSampleIsIncomplete() {
+        val sample = " ".repeat(65536).toByteArray()
+        assertEquals(StandardCharsets.UTF_8, TextEncodingDetector.detect(sample, isCompleteFile = false).charset)
+        assertThrows(ImportFailure.EmptyFile::class.java) { TextEncodingDetector.detect(sample) }
+    }
+
+    @Test
     fun detectsUtf8() {
         val source = "Narro는 텍스트를 읽습니다."
         val result = TextEncodingDetector.detect(source.toByteArray(StandardCharsets.UTF_8))
